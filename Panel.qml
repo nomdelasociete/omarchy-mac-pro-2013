@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -26,7 +27,7 @@ Panel {
   property string focusSection: "apps"
   readonly property bool askBeforeRelaunch: String(settings.confirmRelaunch || "Ask first") !== "Immediately"
 
-  readonly property color foreground: bar ? bar.foreground : Color.foreground
+  readonly property color foreground: bar ? bar.foreground : Commons.Color.foreground
   readonly property color dim: Qt.darker(foreground, 1.55)
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
   readonly property bool headerHasCursor: cursorActive && focusSection === "header"
@@ -259,7 +260,7 @@ Panel {
             leftPadding: Style.space(10)
             rightPadding: Style.space(10)
             text: macpro.actionStatus !== "" ? macpro.actionStatus : macpro.lastError
-            color: macpro.lastError !== "" && macpro.actionStatus === "" ? (bar ? bar.urgent : Color.urgent) : root.dim
+            color: macpro.lastError !== "" && macpro.actionStatus === "" ? (bar ? bar.urgent : Commons.Color.urgent) : root.dim
             font.family: root.fontFamily
             font.pixelSize: Style.font.bodySmall
             wrapMode: Text.WordWrap

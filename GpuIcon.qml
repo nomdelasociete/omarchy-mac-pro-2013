@@ -1,12 +1,13 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 // Filled 3/4 cylinder — 2013 Mac Pro weight, not a wireframe pill.
 Item {
   id: root
 
   property real iconSize: Style.font.icon
-  property color color: Color.foreground
+  property color color: Commons.Color.foreground
   property bool offloadActive: false
   property color cut: Qt.rgba(0, 0, 0, 0.55)
 
